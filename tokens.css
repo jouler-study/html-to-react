@@ -1,0 +1,37 @@
+/* Shared design tokens and base resets */
+:root {
+  --green-950: #052e16;
+  --green-900: #14522d;
+  --green-800: #1f6b3b;
+  --green-700: #247c40;
+  --green-600: #2f8f4b;
+  --green-500: #38b357;
+  --green-400: #4fde7a;
+  --green-300: #7ae8a2;
+  --green-200: #c0f4d7;
+  --green-100: #e4fdf0;
+  --green-50: #f2f5f9;
+  --blue-500: #3c78c8;
+  --white: #fdfdfd;
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  --radius: 18px;
+  --gray-50: #f5f6fa;
+  --gray-100: #eef2f6;
+  --gray-200: #d6dae0;
+  --gray-700: #2f3a45;
+  --text-body: #1f2933;
+  --select-section: #f2f4f7;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Source Sans Pro', 'Montserrat', sans-serif;
+  color: #111;
+}
