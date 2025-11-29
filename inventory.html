@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgroGestion360 - Inventario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+Pro:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="inventory.css" />
+  </head>
+  <body class="dashboard-page inventory-page">
+    <div class="dashboard-layout">
+      <aside class="sidebar" aria-label="Navegación principal">
+        <div class="sidebar__logo">
+          <svg
+            width="98"
+            height="105"
+            viewBox="0 0 98 105"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+          >
+            <rect width="98" height="105" fill="url(#pattern0_193_49)" />
+            <defs>
+              <pattern
+                id="pattern0_193_49"
+                patternContentUnits="objectBoundingBox"
+                width="1"
+                height="1"
+              >
+                <use
+                  xlink:href="#image0_193_49"
+                  transform="matrix(0.00104022 0 0 0.000970874 -0.00346741 0)"
+                />
+              </pattern>
+              <image
+                id="image0_193_49"
+                width="968"
+                height="1030"
+                preserveAspectRatio="none"
+                xlink:href="data:image/png;base64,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"
+              />
+            </defs>
+          </svg>
+          <div class="sidebar__brand">AgroGestion<span>360</span></div>
+        </div>
+
+        <div>
+          <p class="sidebar__title">Secciones</p>
+          <nav aria-label="Secciones del panel">
+            <ul class="nav">
+              <li>
+                <a class="nav__item" href="dashboard.html"
+                  ><span class="nav-icon">D</span>Dashboard</a
+                >
+              </li>
+              <li>
+                <a class="nav__item is-active" href="#"
+                  ><span class="nav-icon">I</span>Inventario</a
+                >
+              </li>
+              <li>
+                <a class="nav__item" href="#"
+                  ><span class="nav-icon">R</span>Reportes</a
+                >
+              </li>
+              <li>
+                <a class="nav__item" href="#"
+                  ><span class="nav-icon">P</span>Personal</a
+                >
+              </li>
+              <li>
+                <a class="nav__item" href="#"
+                  ><span class="nav-icon">G</span>Ganadería</a
+                >
+              </li>
+              <li>
+                <a class="nav__item" href="#"
+                  ><span class="nav-icon">O</span>Porcicultura</a
+                >
+              </li>
+              <li>
+                <a class="nav__item" href="#"
+                  ><span class="nav-icon">S</span>Piscicultura</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="sidebar__footer">
+          <a class="sidebar__logout" href="#">⏻ Cerrar sesión</a>
+          <span class="sidebar__copyright">© 2025 By Stivcode, Fernando</span>
+        </div>
+      </aside>
+
+      <div class="dashboard-shell">
+        <header class="topbar">
+          <div class="topbar__title">
+            <h1>Inventario</h1>
+            <p class="topbar__subtitle">Jueves, 09 octubre 2025</p>
+          </div>
+          <div class="topbar__spacer"></div>
+          <div class="topbar__actions" aria-label="Acciones rápidas">
+            <button class="icon-button" aria-label="Notificaciones">🔔</button>
+            <button class="icon-button" aria-label="Actualizar">⟳</button>
+            <button class="icon-button" aria-label="Ajustes">⚙</button>
+            <div class="profile" aria-label="Perfil de usuario">
+              <div class="profile__info">
+                <span class="profile__name">Juan Eduardo</span>
+                <span class="profile__role">Dueño</span>
+              </div>
+              <div class="avatar" aria-hidden="true">JE</div>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-main inventory-content">
+          <section class="inventory-panel" aria-label="Lista de insumos">
+            <header class="inventory-header">
+              <div class="inventory-title">
+                <p class="eyebrow">Insumos</p>
+                <div class="inventory-controls">
+                  <div class="search-field">
+                    <span class="search-icon" aria-hidden="true">🔍</span>
+                    <input
+                      type="search"
+                      name="buscar"
+                      id="buscar"
+                      placeholder="Buscar"
+                      aria-label="Buscar insumos"
+                    />
+                  </div>
+                  <div class="filter-group" aria-label="Filtros">
+                    <button class="filter-button" type="button">
+                      <span class="filter-label">Categoría</span>
+                      <span class="filter-value">Todos</span>
+                      <span class="chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <button class="filter-button" type="button">
+                      <span class="filter-label">Tipo</span>
+                      <span class="filter-value">Herramientas</span>
+                      <span class="chevron" aria-hidden="true">⌄</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <button class="primary-button" type="button">➕ Agregar</button>
+            </header>
+
+            <div class="inventory-table" role="table" aria-label="Listado de insumos">
+              <div class="table-row table-head" role="row">
+                <div class="table-cell" role="columnheader">Nombre</div>
+                <div class="table-cell" role="columnheader">Código</div>
+                <div class="table-cell" role="columnheader">Cantidad</div>
+                <div class="table-cell" role="columnheader">Tipo</div>
+                <div class="table-cell" role="columnheader">Precio unitario</div>
+              </div>
+
+              <div class="table-body" role="rowgroup">
+                <div class="table-row" role="row">
+                  <div class="table-cell item" role="cell">
+                    <span class="item-thumb">🔧</span>
+                    <div class="item-info">
+                      <span class="item-name">Cuchillo para Vacas</span>
+                      <span class="item-note">Insumo</span>
+                    </div>
+                  </div>
+                  <div class="table-cell" role="cell">H0242</div>
+                  <div class="table-cell" role="cell">12</div>
+                  <div class="table-cell" role="cell">Alimento</div>
+                  <div class="table-cell" role="cell">$190.00</div>
+                </div>
+
+                <div class="table-row" role="row">
+                  <div class="table-cell item" role="cell">
+                    <span class="item-thumb">🪣</span>
+                    <div class="item-info">
+                      <span class="item-name">Pala</span>
+                      <span class="item-note">Insumo</span>
+                    </div>
+                  </div>
+                  <div class="table-cell" role="cell">H0242</div>
+                  <div class="table-cell" role="cell">14</div>
+                  <div class="table-cell" role="cell">Alimento</div>
+                  <div class="table-cell" role="cell">$20.00</div>
+                </div>
+
+                <div class="table-row" role="row">
+                  <div class="table-cell item" role="cell">
+                    <span class="item-thumb">🧴</span>
+                    <div class="item-info">
+                      <span class="item-name">Fumigador de mochila</span>
+                      <span class="item-note">Mochila</span>
+                    </div>
+                  </div>
+                  <div class="table-cell" role="cell">R0291</div>
+                  <div class="table-cell" role="cell">8</div>
+                  <div class="table-cell" role="cell">Herramientas</div>
+                  <div class="table-cell" role="cell">$130.00</div>
+                </div>
+
+                <div class="table-row" role="row">
+                  <div class="table-cell item" role="cell">
+                    <span class="item-thumb">🧴</span>
+                    <div class="item-info">
+                      <span class="item-name">Fumigador de mochila</span>
+                      <span class="item-note">Mochila</span>
+                    </div>
+                  </div>
+                  <div class="table-cell" role="cell">R0291</div>
+                  <div class="table-cell" role="cell">4</div>
+                  <div class="table-cell" role="cell">Herramientas</div>
+                  <div class="table-cell" role="cell">$100.00</div>
+                </div>
+
+                <div class="table-row" role="row">
+                  <div class="table-cell item" role="cell">
+                    <span class="item-thumb">🧴</span>
+                    <div class="item-info">
+                      <span class="item-name">Fumigador de mochila</span>
+                      <span class="item-note">Mochila</span>
+                    </div>
+                  </div>
+                  <div class="table-cell" role="cell">R0291</div>
+                  <div class="table-cell" role="cell">12</div>
+                  <div class="table-cell" role="cell">Herramientas</div>
+                  <div class="table-cell" role="cell">$80.00</div>
+                </div>
+
+                <div class="table-row" role="row">
+                  <div class="table-cell item" role="cell">
+                    <span class="item-thumb">🧴</span>
+                    <div class="item-info">
+                      <span class="item-name">Fumigador de mochila</span>
+                      <span class="item-note">Herramienta</span>
+                    </div>
+                  </div>
+                  <div class="table-cell" role="cell">R0291</div>
+                  <div class="table-cell" role="cell">6</div>
+                  <div class="table-cell" role="cell">Herramienta</div>
+                  <div class="table-cell" role="cell">$120.00</div>
+                </div>
+
+                <div class="table-row" role="row">
+                  <div class="table-cell item" role="cell">
+                    <span class="item-thumb">🧱</span>
+                    <div class="item-info">
+                      <span class="item-name">Arado de malacate</span>
+                      <span class="item-note">Herramienta</span>
+                    </div>
+                  </div>
+                  <div class="table-cell" role="cell">M0100</div>
+                  <div class="table-cell" role="cell">6</div>
+                  <div class="table-cell" role="cell">Herramienta</div>
+                  <div class="table-cell" role="cell">$230.00</div>
+                </div>
+
+                <div class="table-row" role="row">
+                  <div class="table-cell item" role="cell">
+                    <span class="item-thumb">🪓</span>
+                    <div class="item-info">
+                      <span class="item-name">Arado manual</span>
+                      <span class="item-note">Herramienta</span>
+                    </div>
+                  </div>
+                  <div class="table-cell" role="cell">M0102</div>
+                  <div class="table-cell" role="cell">8</div>
+                  <div class="table-cell" role="cell">Herramienta</div>
+                  <div class="table-cell" role="cell">$120.00</div>
+                </div>
+
+                <div class="table-row" role="row">
+                  <div class="table-cell item" role="cell">
+                    <span class="item-thumb">🧴</span>
+                    <div class="item-info">
+                      <span class="item-name">Fumigador de mochila</span>
+                      <span class="item-note">Herramienta</span>
+                    </div>
+                  </div>
+                  <div class="table-cell" role="cell">R0291</div>
+                  <div class="table-cell" role="cell">8</div>
+                  <div class="table-cell" role="cell">Herramienta</div>
+                  <div class="table-cell" role="cell">$120.00</div>
+                </div>
+
+                <div class="table-row" role="row">
+                  <div class="table-cell item" role="cell">
+                    <span class="item-thumb">⛏️</span>
+                    <div class="item-info">
+                      <span class="item-name">Pala de bola</span>
+                      <span class="item-note">Insumo</span>
+                    </div>
+                  </div>
+                  <div class="table-cell" role="cell">Tuper</div>
+                  <div class="table-cell" role="cell">2</div>
+                  <div class="table-cell" role="cell">Herramientas</div>
+                  <div class="table-cell" role="cell">$10.00</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
